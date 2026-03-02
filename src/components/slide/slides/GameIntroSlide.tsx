@@ -13,7 +13,7 @@ export default function GameIntroSlide() {
     };
 
     return (
-        <div className="w-full h-full flex flex-col items-center max-w-6xl mx-auto py-8">
+        <div className="w-full min-h-full flex flex-col items-center max-w-6xl mx-auto py-8 pb-32">
             <motion.div
                 initial={{ y: -50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}

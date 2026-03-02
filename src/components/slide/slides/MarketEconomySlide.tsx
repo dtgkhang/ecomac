@@ -35,7 +35,7 @@ export default function MarketEconomySlide() {
     ] as const;
 
     return (
-        <div className="w-full h-full flex flex-col items-center max-w-7xl mx-auto py-4">
+        <div className="w-full min-h-full flex flex-col items-center max-w-7xl mx-auto py-4 pb-32">
             <motion.div
                 initial={{ y: -50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -70,16 +70,17 @@ export default function MarketEconomySlide() {
                                 onClick={() => setActiveLaw(law.id)}
                                 whileHover={{ scale: 1.02, x: 5 }}
                                 whileTap={{ scale: 0.98 }}
-                                className={`flex items-start gap-4 p-5 rounded-2xl border text-left transition-all duration-300 ${isActive
-                                    ? "bg-slate-800/80 border-cyan-500 ring-1 ring-cyan-500 shadow-lg shadow-cyan-500/10"
-                                    : "bg-slate-800/40 border-slate-700/50 hover:bg-slate-800"
+                                className={`flex items-start gap-4 p-6 rounded-3xl border-2 text-left transition-all duration-500 relative overflow-hidden group ${isActive
+                                    ? "bg-gradient-to-br from-slate-800 to-slate-900 border-cyan-500 shadow-[0_0_30px_rgba(6,182,212,0.3)] transform scale-[1.02]"
+                                    : "bg-slate-800/40 border-slate-700/50 hover:bg-slate-800/80 hover:border-slate-600 hover:shadow-xl hover:scale-[1.01]"
                                     }`}
                             >
-                                <div className={`p-3 rounded-full ${isActive ? "bg-cyan-500/20 text-cyan-400" : "bg-slate-700 text-slate-400"}`}>
+                                <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl transition-opacity duration-500 ${isActive ? "bg-cyan-500/20 opacity-100" : "opacity-0 group-hover:opacity-50"}`}></div>
+                                <div className={`p-4 rounded-2xl relative z-10 transition-all duration-300 ${isActive ? "bg-cyan-400 text-slate-900 shadow-[0_0_20px_rgba(34,211,238,0.6)]" : "bg-slate-700 text-slate-400 group-hover:text-cyan-300 group-hover:bg-slate-600"}`}>
                                     {law.icon}
                                 </div>
-                                <div>
-                                    <h4 className={`text-lg font-bold mb-1 ${isActive ? "text-cyan-400" : "text-white"}`}>{law.title}</h4>
+                                <div className="relative z-10">
+                                    <h4 className={`text-xl font-bold mb-1 transition-colors ${isActive ? "text-cyan-400 drop-shadow-md" : "text-white group-hover:text-slate-200"}`}>{law.title}</h4>
                                     {isActive && (
                                         <motion.div
                                             initial={{ opacity: 0, height: 0 }}
@@ -103,12 +104,13 @@ export default function MarketEconomySlide() {
                 {/* Right Side - Visualization Area */}
                 <div className="md:w-2/3 flex flex-col relative w-full h-full min-h-[400px]">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.5, delay: 0.4 }}
-                        className="flex-1 w-full bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 p-6 shadow-2xl overflow-hidden relative flex flex-col"
+                        className="flex-1 w-full bg-gradient-to-br from-slate-800/80 to-slate-900/90 backdrop-blur-2xl rounded-[2rem] border-2 border-slate-700/80 p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden relative flex flex-col group hover:border-slate-600 transition-colors duration-500"
                     >
-                        <h3 className="text-xl font-semibold text-center text-slate-200 mb-6">Minh họa tương tác: Mô hình Cân bằng Cung Cầu</h3>
+                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-700/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <h3 className="text-2xl font-bold text-center text-white mb-6 relative z-10 drop-shadow-md">Minh họa tương tác: Mô hình Cân bằng Cung Cầu</h3>
 
                         <div className="flex-1 w-full min-h-0">
                             <ResponsiveContainer width="100%" height="100%">

@@ -91,15 +91,15 @@ export default function SlideContainer({ stations }: SlideContainerProps) {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-600/20 blur-[120px] rounded-full mix-blend-screen" />
       </div>
 
-      {/* Top Navigation Bar for transparency link */}
-      <div className="absolute top-0 w-full p-4 z-30 flex justify-end">
-        <Link href="/transparency" className="flex items-center gap-2 px-4 py-2 bg-slate-800/80 hover:bg-slate-700 backdrop-blur-md rounded-full border border-slate-700 text-sm font-semibold transition-colors shadow-lg text-emerald-400">
-          <ShieldCheck size={18} /> Minh bạch AI
+      {/* Top Navigation Bar */}
+      <div className="absolute top-0 w-full p-6 z-30 flex justify-between items-center">
+        <Link href="/" className="flex items-center gap-2 px-6 py-3 bg-slate-800/80 hover:bg-slate-700 backdrop-blur-md rounded-full border border-slate-700 text-lg font-bold transition-colors shadow-lg text-slate-300 hover:text-white">
+          &larr; Về Trang Chủ
         </Link>
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 relative z-10 w-full max-w-[1400px] mx-auto h-[calc(100%-100px)]">
+      <div className="flex-1 relative z-10 w-full max-w-[1400px] mx-auto h-[calc(100%-100px)] mt-12">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentIndex}
@@ -111,7 +111,7 @@ export default function SlideContainer({ stations }: SlideContainerProps) {
             transition={{
               type: "spring", stiffness: 300, damping: 30, opacity: { duration: 0.2 },
             }}
-            className="absolute inset-0 flex flex-col items-center justify-center p-4 md:p-8 pt-16 md:pt-16 pb-24"
+            className="absolute inset-0 flex flex-col items-center justify-start p-4 md:p-8 pt-24 md:pt-32 pb-48 overflow-y-auto scrollbar-hide"
           >
             {stations[currentIndex].component}
           </motion.div>
@@ -119,21 +119,21 @@ export default function SlideContainer({ stations }: SlideContainerProps) {
       </div>
 
       {/* Floating Dock Navigation */}
-      <div className="absolute bottom-4 lg:bottom-8 left-1/2 -translate-x-1/2 z-30">
-        <div className="flex items-center gap-2 p-2 bg-slate-800/80 backdrop-blur-xl border border-slate-700/60 rounded-full shadow-2xl">
+      <div className="absolute bottom-4 lg:bottom-10 left-1/2 -translate-x-1/2 z-30">
+        <div className="flex items-center gap-4 p-3 bg-slate-800/80 backdrop-blur-xl border border-slate-700/60 rounded-full shadow-2xl">
           {stations.map((station, idx) => {
             const isActive = idx === currentIndex;
             return (
               <button
                 key={station.id}
                 onClick={() => goToIndex(idx)}
-                className={`relative group flex items-center gap-3 px-4 py-3 rounded-full transition-all duration-300 ${isActive ? "bg-slate-700/80 shadow-md" : "hover:bg-slate-700/50"
+                className={`relative group flex items-center gap-3 px-6 py-4 rounded-full transition-all duration-300 ${isActive ? "bg-slate-700/80 shadow-md" : "hover:bg-slate-700/50"
                   }`}
               >
-                <div className={`relative z-10 p-1.5 rounded-full transition-colors ${isActive ? "bg-cyan-500/20" : ""}`}>
+                <div className={`relative z-10 p-2 rounded-full transition-colors ${isActive ? "bg-cyan-500/20" : ""}`}>
                   {getIcon(station.id, isActive)}
                 </div>
-                <span className={`relative z-10 font-bold whitespace-nowrap overflow-hidden transition-all duration-300 ${isActive ? "w-24 opacity-100 mr-2 text-cyan-400" : "w-0 opacity-0 hidden md:block group-hover:w-24 group-hover:opacity-100 group-hover:mr-2"
+                <span className={`relative z-10 text-xl font-bold whitespace-nowrap overflow-hidden transition-all duration-300 ${isActive ? "w-32 opacity-100 mr-2 text-cyan-400" : "w-0 opacity-0 hidden md:block group-hover:w-32 group-hover:opacity-100 group-hover:mr-2"
                   }`}>
                   {station.title}
                 </span>

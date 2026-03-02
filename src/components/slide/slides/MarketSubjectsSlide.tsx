@@ -33,12 +33,13 @@ const FlipCard = ({ title, icon, content, example, delay }: FlipCardProps) => {
                 }}
             >
                 {/* Front */}
-                <div className="absolute inset-0 backface-hidden bg-slate-800/90 border border-slate-700/80 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-lg hover:shadow-cyan-500/10 hover:border-cyan-500/30 transition-shadow">
-                    <div className="mb-4 p-5 rounded-full bg-slate-700/50 group-hover:bg-cyan-500/10 group-hover:text-cyan-400 group-hover:scale-110 transition-all text-slate-300">
+                <div className="absolute inset-0 backface-hidden bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-xl border-2 border-slate-700/80 rounded-[2rem] p-8 flex flex-col items-center justify-center text-center shadow-2xl hover:shadow-[0_0_40px_rgba(6,182,212,0.2)] hover:border-cyan-500/50 transition-all duration-300">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div className="mb-6 p-6 rounded-2xl bg-slate-700/50 group-hover:bg-cyan-500 group-hover:text-slate-900 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] group-hover:scale-110 transition-all duration-300 text-slate-300 relative z-10">
                         {icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-white tracking-wide">{title}</h3>
-                    <p className="text-slate-400 mt-2 text-sm opacity-60">Trỏ chuột để lật</p>
+                    <h3 className="text-3xl font-bold text-white tracking-wide group-hover:text-cyan-300 transition-colors relative z-10">{title}</h3>
+                    <p className="text-slate-400 mt-4 text-sm font-medium tracking-widest uppercase opacity-60 group-hover:opacity-100 transition-opacity">Trỏ chuột để lật</p>
                 </div>
 
                 {/* Back */}
@@ -90,7 +91,7 @@ export default function MarketSubjectsSlide() {
     ];
 
     return (
-        <div className="w-full h-full flex flex-col items-center max-w-7xl mx-auto py-8">
+        <div className="w-full min-h-full flex flex-col items-center max-w-7xl mx-auto py-8 pb-32">
             <motion.div
                 initial={{ y: -50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}

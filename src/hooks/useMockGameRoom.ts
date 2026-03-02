@@ -1,80 +1,81 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 
-export type GameState = "lobby" | "playing" | "result";
-
-export interface GameAction {
-    id: string;
-    label: string;
-    effect: "supply_up" | "supply_down" | "demand_up" | "demand_down";
+export interface PriceDataPoint {
+    time: string;
+    price: number;
 }
 
-// Single mock hook for single-player simulation
-export function useMockGameRoom() {
-    const [gameState, setGameState] = useState<GameState>("lobby");
-    const [timeLeft, setTimeLeft] = useState(15);
-    // In single-player, we just store the user's vote and generate random AI votes to simulate market
-    const [votes, setVotes] = useState({ supply_up: 0, supply_down: 0, demand_up: 0, demand_down: 0 });
-    const [playerRole, setPlayerRole] = useState<"producer" | "consumer" | null>(null);
+export function useLiveMarketSimulation() {
+    const [price, setPrice] = useState(80); // Vàng đang sốt giá
+    const [history, setHistory] = useState<PriceDataPoint[]>([]);
+    const [crowdTrend, setCrowdTrend] = useState<"up" | "down">("up");
 
-    // Presenter / Single Player actions
-    const startGame = useCallback((role: "producer" | "consumer") => {
-        setPlayerRole(role);
-        setGameState("playing");
-        setVotes({ supply_up: 0, supply_down: 0, demand_up: 0, demand_down: 0 });
+    // Initialize history on mount to avoid hydration mismatch
+    useEffect(() => {
+        setHistory([{ time: new Date().toLocaleTimeString('vi-VN', { hour12: false }), price: 80 }]);
+    }, []);
 
-        // Start countdown
-        let time = 15;
-        setTimeLeft(time);
+    // Crowd simulation interval - acts independently of user
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setPrice(prev => {
+                const shift = Math.floor(Math.random() * 4); // Nhích giá nhẹ nhàng
+                const direction = crowdTrend === "up" ? 1 : -1;
+                let newPrice = prev + (shift * direction);
 
-        const timer = setInterval(() => {
-            time -= 1;
-            setTimeLeft(time);
+                // Keep price within bounds
+                if (newPrice > 120) newPrice = 120;
+                if (newPrice < 30) newPrice = 30;
 
-            if (time <= 0) {
-                clearInterval(timer);
-                setGameState("result");
+                // Randomly flip crowd trend
+                if (Math.random() > 0.85) {
+                    setCrowdTrend(t => t === "up" ? "down" : "up");
+                }
 
-                // When time is up, simulate the rest of the market (crowd behavior)
-                // If user is producer, we simulate consumer demand, and vice versa.
-                // We add some randomness to make it feel alive.
-                setVotes(prev => {
-                    const simSupplyUp = role === "producer" ? prev.supply_up : Math.floor(Math.random() * 50) + 10;
-                    const simSupplyDown = role === "producer" ? prev.supply_down : Math.floor(Math.random() * 20);
-                    const simDemandUp = role === "consumer" ? prev.demand_up : Math.floor(Math.random() * 80) + 30; // High FOMO naturally
-                    const simDemandDown = role === "consumer" ? prev.demand_down : Math.floor(Math.random() * 10);
-
-                    return {
-                        supply_up: simSupplyUp,
-                        supply_down: simSupplyDown,
-                        demand_up: simDemandUp,
-                        demand_down: simDemandDown,
-                    };
+                setHistory(h => {
+                    const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+                    const newHistory = [...h, { time: t, price: newPrice }];
+                    if (newHistory.length > 25) newHistory.shift(); // keep last 25 points
+                    return newHistory;
                 });
-            }
-        }, 1000);
+                return newPrice;
+            });
+        }, 1500); // Cứ 1.5s đám đông lại giao dịch
+
+        return () => clearInterval(interval);
+    }, [crowdTrend]);
+
+    const actAsSeller = useCallback(() => {
+        // Tăng cung ồ ạt -> Giá giảm tức thì
+        setPrice(prev => {
+            let newPrice = prev - Math.floor(Math.random() * 5 + 4); // Rớt giá mạnh
+            if (newPrice < 20) newPrice = 20;
+            setHistory(h => {
+                const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+                const newHistory = [...h, { time: t, price: newPrice }];
+                if (newHistory.length > 25) newHistory.shift();
+                return newHistory;
+            });
+            return newPrice;
+        });
     }, []);
 
-    const submitAction = useCallback((effect: "supply_up" | "supply_down" | "demand_up" | "demand_down", multiplier: number = 10) => {
-        // Multiplier gives the player's vote more "weight" against the simulated crowd
-        setVotes((prev) => ({ ...prev, [effect]: prev[effect] + multiplier }));
+    const actAsBuyer = useCallback(() => {
+        // Đu FOMO -> Tăng cầu -> Giá đẩy lên tức thì
+        setPrice(prev => {
+            let newPrice = prev + Math.floor(Math.random() * 5 + 4); // Tăng giá mạnh
+            if (newPrice > 150) newPrice = 150;
+            setHistory(h => {
+                const t = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+                const newHistory = [...h, { time: t, price: newPrice }];
+                if (newHistory.length > 25) newHistory.shift();
+                return newHistory;
+            });
+            return newPrice;
+        });
     }, []);
 
-    const resetGame = useCallback(() => {
-        setGameState("lobby");
-        setPlayerRole(null);
-        setTimeLeft(15);
-        setVotes({ supply_up: 0, supply_down: 0, demand_up: 0, demand_down: 0 });
-    }, []);
-
-    return {
-        gameState,
-        playerRole,
-        timeLeft,
-        votes,
-        startGame,
-        submitAction,
-        resetGame
-    };
+    return { price, history, actAsSeller, actAsBuyer };
 }
